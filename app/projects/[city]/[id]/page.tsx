@@ -3,6 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject } from "@/lib/projects";
 
+// Render each project page on first visit and cache it for an hour instead of
+// hitting Postgres + SSR on every crawler/visitor request.
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return [];
+}
+
 interface PageProps {
   params: Promise<{ city: string; id: string }>;
 }

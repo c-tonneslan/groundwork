@@ -191,11 +191,16 @@ export async function GET(req: Request) {
       },
     }));
 
-    return NextResponse.json({
-      city,
-      count: projects.length,
-      projects,
-    });
+    // The homepage fetches up to 10k rows on every load; the data only changes
+    // when the ingest scripts run, so let the CDN serve repeats.
+    return NextResponse.json(
+      {
+        city,
+        count: projects.length,
+        projects,
+      },
+      { headers: { "cache-control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
+    );
   } catch (e) {
     console.error(e);
     return NextResponse.json({ error: "internal error" }, { status: 500 });

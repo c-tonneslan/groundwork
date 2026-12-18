@@ -89,11 +89,14 @@ export async function GET(req: Request) {
       centerLat: Number(r.center_lat),
       centerLng: Number(r.center_lng),
     }));
-    return NextResponse.json({
-      city: cityId,
-      radiusMeters: radius,
-      tracts,
-    });
+    return NextResponse.json(
+      {
+        city: cityId,
+        radiusMeters: radius,
+        tracts,
+      },
+      { headers: { "cache-control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
+    );
   } catch (e) {
     console.error(e);
     return NextResponse.json({ error: "internal error" }, { status: 500 });
