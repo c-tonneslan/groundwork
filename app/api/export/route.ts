@@ -180,6 +180,7 @@ export async function GET(req: Request) {
       headers: {
         "content-type": "text/csv; charset=utf-8",
         "content-disposition": `attachment; filename="${base}.csv"`,
+        "cache-control": "public, s-maxage=3600, stale-while-revalidate=86400",
       },
     });
   }
@@ -210,6 +211,7 @@ export async function GET(req: Request) {
     headers: {
       "content-type": "application/geo+json",
       "content-disposition": `attachment; filename="${base}.geojson"`,
+      "cache-control": "public, s-maxage=3600, stale-while-revalidate=86400",
     },
   });
 }

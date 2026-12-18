@@ -97,7 +97,7 @@ export async function GET(req: Request) {
         lat: Number(r.lat),
         lng: Number(r.lng),
       })),
-    });
+    }, { headers: { "cache-control": "public, s-maxage=3600, stale-while-revalidate=86400" } });
   } catch (e) {
     console.error(e);
     return NextResponse.json({ error: "internal error" }, { status: 500 });
