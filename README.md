@@ -23,7 +23,7 @@ Built as a portfolio piece around the question: what does it actually take to co
 
 ## Stack
 
-- **Frontend.** Next.js 16 + React 19, App Router. MapLibre GL for the map (no API key — Carto basemap CDN is free). Tailwind v4. Charts are hand-written SVG so no chart-library bundle.
+- **Frontend.** Next.js 16 + React 19, App Router. Leaflet (react-leaflet + markercluster) for the map, on Carto raster tiles (no API key). Tailwind v4. Charts are hand-written SVG so no chart-library bundle.
 - **Backend.** Postgres + PostGIS on Supabase, queried directly from Next.js route handlers. The interesting queries are pure SQL — the gap analysis does its spatial join entirely in Postgres rather than shuttling rows through Node.
 - **ETL.** One loader script per city under `scripts/`. Each maps its city's API (Socrata, ArcGIS, plain CSV — they're all different) onto a shared `Project` schema. Re-runnable, upserts on `(city_id, external_id)`.
 - **Census.** `scripts/load-census.mjs` pulls TIGERweb tract polygons and ACS 5-year tables for population, median income, renter households, and rent-burden counts.
